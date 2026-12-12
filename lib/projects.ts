@@ -44,12 +44,12 @@ export const ownGames: Project[] = [
     platform: 'Web',
     role: 'Design and code',
     blurb:
-      'A puzzle game where you tap arrow blocks to shove the mice off the kitchen table before you run out of taps. I built it in plain JavaScript on Canvas 2D, no engine, because a small web puzzle didn\u2019t need one. It has 60 levels, hints, undo and a daily puzzle, and 120 people have played it so far from a single link. Their feedback is going straight into the next version (honestly, the best part of shipping something small).',
+      'A casual physics puzzle where you tap to shove the mice off a table in as few moves as you can, while keeping the cat on it. Sixty levels of it. I built it in plain JavaScript on an HTML5 Canvas with no engine, every bit of art drawn in code and the sound made with Web Audio (so the whole game is code, start to finish). 120 people have played it so far from a single link, and their feedback is going straight into the next version.',
     metrics: [
       { value: '60', label: 'levels' },
       { value: '120', label: 'players so far' },
     ],
-    tech: ['JavaScript', 'Canvas 2D', 'HTML5'],
+    tech: ['JavaScript', 'HTML5 Canvas', 'Web Audio'],
     poster: '/images/shove-off-level-poster.jpg',
     aspect: 'landscape',
     playUrl: 'https://shoveoff.netlify.app/',
