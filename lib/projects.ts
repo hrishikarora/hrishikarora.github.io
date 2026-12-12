@@ -50,6 +50,7 @@ export const ownGames: Project[] = [
       { value: '120', label: 'players so far' },
     ],
     tech: ['JavaScript', 'HTML5 Canvas', 'Web Audio'],
+    video: '/video/shove-off.mp4',
     poster: '/images/shove-off-level-poster.jpg',
     aspect: 'landscape',
     playUrl: 'https://shoveoff.netlify.app/',
