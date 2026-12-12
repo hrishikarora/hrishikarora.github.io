@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PhoneVideoBleed } from '@/components/PhoneVideoBleed'
 import { TrackedLink } from '@/components/TrackedLink'
-import { caseStudies } from '@/lib/projects'
+import { caseStudies, credit } from '@/lib/projects'
 
 export const dynamicParams = false
 
@@ -52,7 +52,7 @@ export default async function CaseStudyPage({
           <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-16">
             <div className="flex flex-1 flex-col gap-4">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/45">
-                <span className="font-semibold text-ink/75">{project.publisher}</span>
+                <span className="font-semibold text-ink/75">{credit(project)}</span>
                 <span aria-hidden="true">·</span>
                 <span>{project.platform}</span>
                 <span aria-hidden="true">·</span>

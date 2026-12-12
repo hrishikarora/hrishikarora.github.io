@@ -12,12 +12,12 @@ export interface Role {
  */
 export const roles: Role[] = [
   {
-    company: 'Freelance',
-    location: 'Remote',
-    title: 'Unity developer',
+    company: 'RAH Interactive',
+    location: 'Indore',
+    title: 'Founder, game developer',
     period: 'Jan 2026 – present',
     summary:
-      'Live-ops, retention systems and mobile performance work for studios running shipped titles. Available for new engagements now.',
+      'My own studio. Games built from scratch, web ports, playable ads, and updates on live titles. Shove Off, my web puzzle game, came out of here. Taking new work now.',
   },
   {
     company: 'Cympl Studios',
@@ -53,7 +53,12 @@ export const education = {
 
 export const stack = [
   'Unity',
+  'Godot',
+  'Phaser',
+  'Three.js',
   'C#',
+  'JavaScript',
+  'HTML5 Canvas',
   'C++',
   'Python',
   'Unity Profiler',

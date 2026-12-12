@@ -5,9 +5,9 @@ import { spaceGrotesk, publicSans } from './fonts'
 import './globals.css'
 
 const SITE_URL = 'https://hrishikarora.github.io'
-const TITLE = 'Hrishik Arora, Unity live-ops and mobile performance'
+const TITLE = 'Hrishik Arora, game developer'
 const DESCRIPTION =
-  'Unity developer for live-service mobile games. Retention systems, live-ops and low-end Android performance. Worked on titles published by VOODOO and Hungama Game Studio, including eight or more live update cycles on a title past 100,000 downloads.'
+  'Game developer building mobile games, web games and playable ads in Unity, Godot, Phaser and Three.js. Worked on titles published by VOODOO and Hungama Game Studio, including a live title past 100,000 downloads.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,17 +37,20 @@ const personSchema = {
   '@type': 'Person',
   name: 'Hrishik Arora',
   url: SITE_URL,
-  jobTitle: 'Unity developer, live-ops and mobile performance',
+  jobTitle: 'Game developer',
   email: 'mailto:hrishik.arora@gmail.com',
   address: { '@type': 'PostalAddress', addressCountry: 'IN' },
   sameAs: ['https://www.linkedin.com/in/hrishikarora/'],
   knowsAbout: [
+    'Game development',
     'Unity',
-    'Mobile game performance optimization',
+    'Godot',
+    'Phaser',
+    'Three.js',
+    'HTML5 web games',
+    'Playable ads',
     'Live-ops',
-    'Player retention systems',
-    'Android',
-    'C#',
+    'Mobile game performance optimization',
   ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Medi-Caps University' },
 }
@@ -79,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 About
               </a>
               <a href="#offers" className="hidden transition hover:text-ink sm:inline">
-                Offers
+                Services
               </a>
               <a
                 href="#contact"

@@ -4,10 +4,10 @@ export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Hrishik Arora, Unity live-ops and mobile performance',
+    name: 'Hrishik Arora, game developer',
     short_name: 'Hrishik Arora',
     description:
-      'Unity developer for live-service mobile games. Retention systems, live-ops and low-end Android performance.',
+      'Game developer building mobile games, web games and playable ads in Unity, Godot, Phaser and Three.js.',
     start_url: '/',
     display: 'browser',
     background_color: '#0b0d10',

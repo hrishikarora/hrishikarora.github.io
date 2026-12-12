@@ -9,7 +9,7 @@ import { education, roles, stack } from '@/lib/experience'
 import { faq } from '@/lib/faq'
 import { offers } from '@/lib/offers'
 import { process } from '@/lib/process'
-import { shipped, systems, type Project } from '@/lib/projects'
+import { credit, ownGames, shipped, systems, type Project } from '@/lib/projects'
 import { testimonials } from '@/lib/testimonials'
 
 /**
@@ -36,7 +36,7 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
           src={project.video}
           poster={project.poster}
           label={`${project.title}, gameplay`}
-          aspect="square"
+          aspect={project.aspect ?? 'square'}
         />
 
         <div className="flex flex-col gap-6">
@@ -47,7 +47,7 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
               </span>
             )}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/45">
-              <span className="font-semibold text-ink/75">{project.publisher}</span>
+              <span className="font-semibold text-ink/75">{credit(project)}</span>
               <span aria-hidden="true">·</span>
               <span>{project.platform}</span>
               <span aria-hidden="true">·</span>
@@ -85,6 +85,17 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
 
+          {project.playUrl && (
+            <TrackedLink
+              href={project.playUrl}
+              event={`play-${project.slug}`}
+              external
+              className="w-fit bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-95"
+            >
+              Play {project.title}
+            </TrackedLink>
+          )}
+
           {project.caseStudy && (
             <Link
               href={`/case-studies/${project.slug}`}
@@ -99,6 +110,17 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
   )
 }
 
+function SectionIntro({ title, detail }: { title: string; detail: string }) {
+  return (
+    <div className="border-t border-ink/10 pt-16 md:pt-20">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 md:px-10">
+        <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
+        <p className="max-w-xl text-base text-ink/55">{detail}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function HomePage() {
   return (
     <>
@@ -107,14 +129,14 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center lg:gap-20">
           <div className="flex flex-col gap-7">
             <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance md:text-6xl lg:text-7xl">
-              I ship, optimize, and maintain live mobile games.
+              I build games people come back to.
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-ink/60">
-              I build the retention and live-ops systems that keep live-service titles earning,
-              and I make them run on low-end Android. All of it without putting another full-time
-              engineer on your payroll. I&rsquo;ve worked on titles published by{' '}
+              Mobile games, web games and playable ads, in Unity, Godot, Phaser or Three.js. I
+              spent two-plus years at game studios, on titles published by{' '}
               <span className="font-semibold text-ink">VOODOO</span> and{' '}
-              <span className="font-semibold text-ink">Hungama Game Studio</span>.
+              <span className="font-semibold text-ink">Hungama Game Studio</span>. Now I build
+              games for studios and brands, and a few of my own.
             </p>
 
             <div className="flex flex-wrap gap-x-12 gap-y-6 py-2">
@@ -122,26 +144,26 @@ export default function HomePage() {
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
                   100K+
                 </span>
-                <span className="text-sm text-ink/45">downloads on Hexa Coin</span>
+                <span className="text-sm text-ink/45">downloads on Hexa Coin, at Cympl Studios</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
                   8+
                 </span>
-                <span className="text-sm text-ink/45">post-launch updates</span>
+                <span className="text-sm text-ink/45">live updates shipped on it</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
-                  3
+                  60
                 </span>
-                <span className="text-sm text-ink/45">titles shipped</span>
+                <span className="text-sm text-ink/45">levels in Shove Off, my own game</span>
               </div>
             </div>
 
             <p className="max-w-xl border-l-2 border-ink/15 pl-4 text-base leading-relaxed text-ink/50">
-              Most of what I do sits after launch, where the game is already earning and a bad
-              change costs real money. For studios with a live Unity title and no spare engineer
-              to put on it.
+              A new game, a port of yours to the web, a playable ad, or updates on a game
+              that&rsquo;s already live. Tell me which and I&rsquo;ll tell you straight if
+              I&rsquo;m the right person for it.
             </p>
 
             <div className="flex flex-col gap-4">
@@ -151,7 +173,7 @@ export default function HomePage() {
                   event="hero-cta"
                   className="bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink transition hover:brightness-95"
                 >
-                  Tell me what is going wrong
+                  Tell me about your game
                 </TrackedLink>
                 <a
                   href="#work"
@@ -176,20 +198,31 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero footage: the game already playing, not a screenshot. */}
+          {/* Hero visual: my own game, so nothing here reads as a studio's title. */}
           <PhoneVideoBleed
-            src={shipped[0]?.video}
-            poster={shipped[0]?.poster}
-            label="Hero reel, Hexa Coin gameplay"
-            aspect="square"
+            poster="/images/shove-off-title-poster.jpg"
+            label="Shove Off, title screen"
+            aspect="landscape"
           />
         </div>
       </section>
 
       {/* ── Detail layer ─────────────────────────────────────────────── */}
       <div id="work">
-        {shipped.map((project, i) => (
+        <SectionIntro
+          title="My own games"
+          detail="Built and shipped on my own, start to finish."
+        />
+        {ownGames.map((project, i) => (
           <ShippedBand key={project.slug} project={project} index={i} />
+        ))}
+
+        <SectionIntro
+          title="Studio work"
+          detail="Titles I worked on as an employee at Cympl Studios and Gameshastra. The games belong to their studios and publishers."
+        />
+        {shipped.map((project, i) => (
+          <ShippedBand key={project.slug} project={project} index={i + ownGames.length} />
         ))}
       </div>
 
@@ -234,10 +267,10 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:px-10">
           <div className="flex flex-col gap-3">
             <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-              Systems work
+              Side projects
             </h2>
             <p className="max-w-xl text-base text-ink/55">
-              Built on my own time, to go deeper on the engineering than client work usually
+              Built on my own time, to go deeper on the engineering than studio work usually
               allows.
             </p>
           </div>
@@ -281,15 +314,24 @@ export default function HomePage() {
               About me
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-ink/60">
-              I&rsquo;m a Unity developer with two-plus years on live mobile titles, across three
-              studios, freelancing since the start of 2026. I kept Hexa Coin running under VOODOO,
-              did the performance work on Hungama Game Studio&rsquo;s rhythm games, and built
-              real-time multiplayer and secure transaction systems for a card game under NDA.
+              I&rsquo;m a game developer from Indore. I spent two-plus years at three studios,
+              mostly on live mobile titles. I kept Hexa Coin running under VOODOO at Cympl Studios,
+              did the performance work on Hungama Game Studio&rsquo;s rhythm games at Gameshastra,
+              and built real-time multiplayer for a card game under NDA at Webmobril.
             </p>
             <p className="max-w-xl text-base leading-relaxed text-ink/60">
-              Outside client work, I build systems on my own time: multiplayer netcode, combat,
-              pathfinding. It&rsquo;s how I actually learn a new corner of the engine, not just
-              read about it.
+              These days I build my own games too. Shove Off is the latest, a web puzzle game in
+              plain JavaScript that I keep improving from what its players tell me. I also run
+              my own studio,{' '}
+              <a
+                href="https://rahinteractive.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline decoration-ink/25 underline-offset-4 transition hover:decoration-accent"
+              >
+                RAH Interactive
+              </a>
+              , if you want to see what else we do.
             </p>
             <p className="max-w-xl text-base leading-relaxed text-ink/60">
               I&rsquo;m based in India (IST) and work with studios wherever they are. I shift my
@@ -374,91 +416,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Who this suits, placed before the offers ─────────────────── */}
-      <section className="border-t border-ink/10 py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:px-10">
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-              A good fit if
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {[
-                'Your game is already live, or close to it',
-                'It is built in Unity, shipping on Android',
-                'Performance on low-end devices actually costs you players',
-                'You need updates shipped and are short on engineering capacity',
-                'You would rather not carry another full-time salary to get it done',
-              ].map((item) => (
-                <li key={item} className="flex gap-3 text-base leading-relaxed text-ink/60">
-                  <span aria-hidden="true" className="text-accent-text">
-                    +
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-              Probably not a fit if
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {[
-                'You want a game built from nothing, start to finish',
-                'You are looking for art, design or audio rather than engineering',
-                'You need someone on site, or in your timezone full time',
-                'The main thing you are comparing is hourly rate',
-              ].map((item) => (
-                <li key={item} className="flex gap-3 text-base leading-relaxed text-ink/45">
-                  <span aria-hidden="true" className="text-ink/30">
-                    &minus;
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* ── Offers ───────────────────────────────────────────────────── */}
       <section id="offers" className="border-t border-ink/10 py-16 md:py-24">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:px-10">
           <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-            Ways to work with me
+            What I can build for you
           </h2>
           <p className="max-w-xl text-base text-ink/55">
-            Most studios start with the audit or a single sprint, then move onto a retainer once
-            the update cycle becomes continuous. Every engagement is fixed price and scoped before
-            it starts.
+            Every project is fixed price and scoped in writing before it starts, so the number you
+            approve is the number you pay.
           </p>
 
-          {/* Terms of the founding client offer, set apart from the cards so
-              the conditions attached to it are not missed. */}
-          <div className="flex max-w-3xl flex-col gap-4 border-l-2 border-accent bg-bg-raised/40 py-6 pl-6 pr-6">
-            <span className="font-display text-base font-semibold tracking-tight text-accent-text">
-              Founding client rate, first three studios
-            </span>
-            <p className="text-sm leading-relaxed text-ink/70">
-              I&rsquo;m opening this to my first three independent studio clients at a reduced
-              rate, in exchange for permission to write the work up as a case study, anonymised if
-              your publisher needs it. The engineering and the deliverables are the same either
-              way.
-            </p>
-            <p className="text-sm leading-relaxed text-ink/70">
-              The founding rate covers the first engagement and any follow-on work agreed within
-              sixty days of it finishing.
-            </p>
-            <p className="text-sm leading-relaxed text-ink/70">
-              Everything is fixed price, agreed in writing before any work starts, so the number
-              you approve is the number you pay. Tell me the game and what is going wrong and
-              I will send a quote. If the project cannot be written about at all, say so and I
-              will quote it normally.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {offers.map((offer) => (
               <div
                 key={offer.slug}
@@ -466,12 +435,7 @@ export default function HomePage() {
                   offer.featured ? 'border-accent/40' : 'border-ink/12'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm text-ink/45">{offer.cadence}</span>
-                  <span className="bg-accent px-2 py-0.5 text-[11px] font-semibold tracking-wide text-accent-ink">
-                    FIRST 3 STUDIOS
-                  </span>
-                </div>
+                <span className="text-sm text-ink/45">{offer.cadence}</span>
 
                 <h3 className="font-display text-xl font-semibold tracking-tight">{offer.title}</h3>
 
@@ -503,7 +467,7 @@ export default function HomePage() {
               Know which one you need?
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-ink/55">
-              Send me the game and the problem and I will come back with a fixed scope and price.
+              Send me the game or the idea and I&rsquo;ll come back with a fixed scope and price.
             </p>
           </div>
           <TrackedLink
@@ -538,11 +502,11 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
           <div className="flex flex-col gap-6">
             <h2 className="max-w-xl font-display text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-              Running a live title that needs work?
+              Got a game in mind?
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-ink/60">
-              Tell me the game, the devices it has to hold up on, and what is going wrong. I will
-              tell you straight whether I am the right person for it.
+              Tell me the game or the idea, where it needs to run, and what you need. I&rsquo;ll
+              tell you straight whether I&rsquo;m the right person for it.
             </p>
 
             <div className="flex flex-col gap-4 border-t border-ink/10 pt-6">
@@ -557,7 +521,7 @@ export default function HomePage() {
                   Book a call
                 </TrackedLink>
                 <TrackedLink
-                  href="mailto:hrishik.arora@gmail.com?subject=Unity%20game%20problem"
+                  href="mailto:hrishik.arora@gmail.com?subject=Game%20project"
                   event="contact-email"
                   className="border border-ink/20 px-5 py-3 text-sm font-semibold text-ink/80 transition hover:border-accent hover:text-ink"
                 >

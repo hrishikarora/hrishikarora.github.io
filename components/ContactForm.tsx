@@ -74,28 +74,29 @@ export function ContactForm() {
         </label>
         <select id="interest" name="interest" defaultValue="not-sure" className={FIELD_CLASS}>
           <option value="not-sure">Not sure yet, want to talk it through</option>
-          <option value="audit">Mobile performance audit</option>
-          <option value="sprint">Live-ops feature sprint</option>
-          <option value="retainer">Live-ops retainer</option>
+          <option value="custom-game">A game built for me</option>
+          <option value="web-port">Web port and portal SDKs</option>
+          <option value="playable-ad">Playable ads</option>
+          <option value="live-game">Updates on a live game</option>
         </select>
       </div>
 
       <div className="flex flex-col gap-2">
         <label htmlFor="game" className="text-sm text-ink/45">
-          The game, and what it runs on
+          The game or the idea
         </label>
         <input
           id="game"
           name="game"
           type="text"
-          placeholder="Store link or name, and the devices it has to hold up on"
+          placeholder="A link, a name or a one-line pitch, and where it needs to run"
           className={FIELD_CLASS}
         />
       </div>
 
       <div className="flex flex-col gap-2">
         <label htmlFor="message" className="text-sm text-ink/45">
-          What is going wrong
+          What you need
         </label>
         <textarea id="message" name="message" required rows={5} className={FIELD_CLASS} />
       </div>

@@ -8,9 +8,9 @@ export interface ProcessStep {
 export const process: ProcessStep[] = [
   {
     step: '01',
-    title: 'Tell me what is wrong',
+    title: 'Tell me about the game',
     detail:
-      'The game, the devices it has to hold up on, and the problem. A build I can run helps but is not required.',
+      'The idea or the game you already have, where it needs to run, and what you want done. A build or a game you’d like it to feel like helps.',
   },
   {
     step: '02',
@@ -20,14 +20,14 @@ export const process: ProcessStep[] = [
   },
   {
     step: '03',
-    title: 'I do the work',
+    title: 'I build it',
     detail:
-      'In your repo, on your branching and review process, alongside whoever is already on the team. Written updates as I go.',
+      'You get playable builds as I go, and written updates so you never have to chase me. If you have a repo and a team, I work inside them.',
   },
   {
     step: '04',
-    title: 'You get the result',
+    title: 'You get the game',
     detail:
-      'A report you own, a feature merged and shipped, or booked capacity each month, depending on what we agreed.',
+      'The build, the source and a proper handover, so it’s yours to ship, change and keep.',
   },
 ]

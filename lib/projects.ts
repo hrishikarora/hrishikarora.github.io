@@ -8,6 +8,9 @@ export interface Project {
   slug: string
   title: string
   publisher: string
+  /** The studio I worked at when I built it. Shown so studio work is never
+      read as my own client work. */
+  studio?: string
   platform: string
   role: string
   blurb: string
@@ -21,14 +24,47 @@ export interface Project {
   featured?: boolean
   /** Short label shown above a featured title, e.g. what it proves. */
   featuredLabel?: string
+  /** Shape of the footage or still. Defaults to square. */
+  aspect?: 'square' | 'landscape'
+  /** Where to play it, for games that are live on the web. */
+  playUrl?: string
 }
 
-/** Commercial, published titles. */
+/** Who made it and for whom, in one line. */
+export function credit(project: Project) {
+  return project.studio ? `${project.studio}, for ${project.publisher}` : project.publisher
+}
+
+/** My own games, built and shipped outside any studio. */
+export const ownGames: Project[] = [
+  {
+    slug: 'shove-off',
+    title: 'Shove Off',
+    publisher: 'My own game',
+    platform: 'Web',
+    role: 'Design and code',
+    blurb:
+      'A puzzle game where you tap arrow blocks to shove the mice off the kitchen table before you run out of taps. I built it in plain JavaScript on Canvas 2D, no engine, because a small web puzzle didn\u2019t need one. It has 60 levels, hints, undo and a daily puzzle, and 120 people have played it so far from a single link. Their feedback is going straight into the next version (honestly, the best part of shipping something small).',
+    metrics: [
+      { value: '60', label: 'levels' },
+      { value: '120', label: 'players so far' },
+    ],
+    tech: ['JavaScript', 'Canvas 2D', 'HTML5'],
+    poster: '/images/shove-off-level-poster.jpg',
+    aspect: 'landscape',
+    playUrl: 'https://shoveoff.netlify.app/',
+    featured: true,
+    featuredLabel: 'My latest game',
+  },
+]
+
+/** Commercial, published titles I worked on as a studio employee. */
 export const shipped: Project[] = [
   {
     slug: 'hexa-coin',
     title: 'Hexa Coin',
     publisher: 'VOODOO',
+    studio: 'Cympl Studios',
     platform: 'Android',
     role: 'Live-service systems, live-ops',
     blurb:
@@ -41,8 +77,7 @@ export const shipped: Project[] = [
     tech: ['Unity', 'C#', 'Addressables', 'Live-ops', 'Event tracking'],
     video: '/video/hexa-coin.mp4',
     poster: '/images/hexa-coin-poster.jpg',
-    featured: true,
-    featuredLabel: 'Featured: live-ops and retention',
+    featuredLabel: 'Live-ops and retention',
     caseStudy: {
       problem:
         'Hexa Coin was already live under VOODOO with real players when I joined. The retention layer hadn’t been built yet. A player who failed a level had no reason to stay, and the team had no way to see what was happening to the in-game economy as it happened, only delayed reports after the fact.',
@@ -56,6 +91,7 @@ export const shipped: Project[] = [
     slug: 'song-beat',
     title: 'Song Beat',
     publisher: 'Hungama Game Studio',
+    studio: 'Gameshastra',
     platform: 'Android',
     role: 'Performance optimization',
     blurb:
@@ -77,6 +113,7 @@ export const shipped: Project[] = [
     slug: 'desibeats',
     title: 'Desibeats',
     publisher: 'Hungama Game Studio',
+    studio: 'Gameshastra',
     platform: 'Android',
     role: 'Performance and gameplay',
     blurb:

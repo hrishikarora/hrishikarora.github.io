@@ -73,6 +73,17 @@ export function GameVideo({
 
   const box = `relative overflow-hidden bg-bg-raised ${ASPECT_CLASS[aspect]} ${className}`
 
+  // A still is enough for games with no capture yet (Shove Off): show the
+  // poster itself rather than the capture-spec placeholder.
+  if (!src && poster) {
+    return (
+      <div className={`${box} border border-ink/10`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={poster} alt={label} loading="lazy" className="h-full w-full object-cover" />
+      </div>
+    )
+  }
+
   if (!src || failed) {
     return (
       <div className={`${box} border border-dashed border-ink/15`}>

@@ -24,7 +24,11 @@ interface PhoneVideoBleedProps {
 
 export function PhoneVideoBleed({ src, poster, label, aspect = 'square' }: PhoneVideoBleedProps) {
   return (
-    <div className="relative w-full max-w-[320px] shrink-0 self-center lg:max-w-[360px]">
+    <div
+      className={`relative w-full shrink-0 self-center ${
+        aspect === 'landscape' ? 'max-w-[560px] lg:max-w-[520px]' : 'max-w-[320px] lg:max-w-[360px]'
+      }`}
+    >
       {poster && (
         <div
           aria-hidden="true"
