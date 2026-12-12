@@ -23,8 +23,8 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
 
   return (
     <section
-      className={`relative overflow-hidden border-t py-16 md:py-24 ${
-        project.featured ? 'border-accent/30 bg-bg-raised/30' : 'border-ink/10'
+      className={`relative overflow-hidden border-t border-ink/10 py-16 md:py-24 ${
+        project.featured ? 'bg-bg-raised/30' : ''
       }`}
     >
       <div
@@ -128,16 +128,9 @@ export default function HomePage() {
       <section className="relative overflow-hidden px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center lg:gap-20">
           <div className="flex flex-col gap-7">
-            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance md:text-6xl lg:text-7xl">
-              I build games people come back to.
+            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance md:text-5xl">
+              I build games that run fast and keep players coming back.
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-ink/60">
-              Mobile games, web games and playable ads, in Unity, Godot, Phaser or Three.js. I
-              spent two-plus years at game studios, on titles published by{' '}
-              <span className="font-semibold text-ink">VOODOO</span> and{' '}
-              <span className="font-semibold text-ink">Hungama Game Studio</span>. Now I build
-              games for studios and brands, and a few of my own.
-            </p>
 
             <div className="flex flex-wrap gap-x-12 gap-y-6 py-2">
               <div className="flex flex-col gap-1">
@@ -148,9 +141,9 @@ export default function HomePage() {
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
-                  8+
+                  30%
                 </span>
-                <span className="text-sm text-ink/45">live updates shipped on it</span>
+                <span className="text-sm text-ink/45">performance gain on Song Beat, in testing</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
@@ -159,6 +152,14 @@ export default function HomePage() {
                 <span className="text-sm text-ink/45">levels in Shove Off, my own game</span>
               </div>
             </div>
+
+            <p className="max-w-xl text-lg leading-relaxed text-ink/60">
+              Mobile games, web games and playable ads, in Unity, Godot, Phaser or Three.js. I
+              spent two-plus years at game studios, on titles published by{' '}
+              <span className="font-semibold text-ink">VOODOO</span> and{' '}
+              <span className="font-semibold text-ink">Hungama Game Studio</span>. Now I build
+              games for studios and brands, and a few of my own.
+            </p>
 
             <p className="max-w-xl border-l-2 border-ink/15 pl-4 text-base leading-relaxed text-ink/50">
               A new game, a port of yours to the web, a playable ad, or updates on a game
@@ -198,12 +199,19 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero visual: my own game, so nothing here reads as a studio's title. */}
-          <PhoneVideoBleed
-            poster="/images/shove-off-title-poster.jpg"
-            label="Shove Off, title screen"
-            aspect="landscape"
-          />
+          {/* Hero visual: the title behind the headline and the first number.
+              The caption credits the publisher and studio, so it never reads as my own game. */}
+          <figure className="flex w-full max-w-[260px] shrink-0 flex-col gap-4 self-center lg:max-w-[300px]">
+            <PhoneVideoBleed
+              src="/video/hexa-coin.mp4"
+              poster="/images/hexa-coin-poster.jpg"
+              label="Hexa Coin, gameplay"
+              aspect="portrait"
+            />
+            <figcaption className="text-sm leading-relaxed text-ink/55">
+              Hexa Coin, published by VOODOO. I built its retention systems at Cympl Studios.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
