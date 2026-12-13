@@ -38,6 +38,8 @@ interface GameVideoProps {
   label: string
   aspect?: Aspect
   className?: string
+  /** The clip has an audio track worth hearing: adds a sound on/off button. */
+  hasSound?: boolean
 }
 
 export function GameVideo({
@@ -46,9 +48,21 @@ export function GameVideo({
   label,
   aspect = 'square',
   className = '',
+  hasSound = false,
 }: GameVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState(false)
+  const [muted, setMuted] = useState(true)
+
+  function toggleSound() {
+    const video = ref.current
+    if (!video) return
+    const next = !muted
+    video.muted = next
+    setMuted(next)
+    // With reduced motion the clip never autoplays, so asking for sound starts it.
+    if (!next && video.paused) void video.play().catch(() => {})
+  }
 
   useEffect(() => {
     const video = ref.current
@@ -101,7 +115,7 @@ export function GameVideo({
         ref={ref}
         src={src}
         poster={poster}
-        muted
+        muted={muted}
         loop
         playsInline
         preload="none"
@@ -109,6 +123,16 @@ export function GameVideo({
         aria-label={label}
         className="h-full w-full object-cover"
       />
+      {hasSound && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={`${muted ? 'Turn sound on' : 'Turn sound off'}: ${label}`}
+          className="absolute right-3 bottom-3 min-h-11 cursor-pointer border border-ink/20 bg-bg/80 px-4 text-sm font-semibold text-ink transition hover:border-ink/50"
+        >
+          {muted ? 'Sound on' : 'Sound off'}
+        </button>
+      )}
     </div>
   )
 }

@@ -37,6 +37,7 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
           poster={project.poster}
           label={`${project.title}, gameplay`}
           aspect={project.aspect ?? 'square'}
+          hasSound={project.hasSound}
         />
 
         <div className="flex flex-col gap-6">
@@ -96,6 +97,17 @@ function ShippedBand({ project, index }: { project: Project; index: number }) {
             </TrackedLink>
           )}
 
+          {project.store && (
+            <TrackedLink
+              href={project.store.url}
+              event={`store-${project.slug}`}
+              external
+              className="w-fit pt-2 text-sm font-semibold text-accent-text transition hover:brightness-90"
+            >
+              {project.store.label}
+            </TrackedLink>
+          )}
+
           {project.caseStudy && (
             <Link
               href={`/case-studies/${project.slug}`}
@@ -126,12 +138,27 @@ export default function HomePage() {
     <>
       {/* ── Skim layer: everything answered before a scroll ───────────── */}
       <section className="relative overflow-hidden px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center lg:gap-20">
-          <div className="flex flex-col gap-7">
-            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance md:text-5xl">
-              I build games that run fast and keep players coming back.
-            </h1>
+        {/* On a phone the game comes straight after the headline; on desktop it sits beside the text. */}
+        <div className="mx-auto grid max-w-6xl gap-y-7 lg:grid-cols-[1fr_300px] lg:grid-rows-[auto_1fr] lg:gap-x-20">
+          <h1 className="max-w-2xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance md:text-5xl">
+            I build games that run fast and keep players coming back.
+          </h1>
 
+          {/* Hero visual: the title behind the headline and the first number.
+              The caption credits the publisher and studio, so it never reads as my own game. */}
+          <figure className="flex w-full max-w-[260px] shrink-0 flex-col gap-4 self-center justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[300px]">
+            <PhoneVideoBleed
+              src="/video/hexa-coin.mp4"
+              poster="/images/hexa-coin-poster.jpg"
+              label="Hexa Coin, gameplay"
+              aspect="portrait"
+            />
+            <figcaption className="text-sm leading-relaxed text-ink/55">
+              Hexa Coin, published by VOODOO. I built its retention systems at Cympl Studios.
+            </figcaption>
+          </figure>
+
+          <div className="flex flex-col gap-7">
             <div className="flex flex-wrap gap-x-12 gap-y-6 py-2">
               <div className="flex flex-col gap-1">
                 <span className="font-display text-4xl font-semibold tracking-tight text-accent-text">
@@ -198,20 +225,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-
-          {/* Hero visual: the title behind the headline and the first number.
-              The caption credits the publisher and studio, so it never reads as my own game. */}
-          <figure className="flex w-full max-w-[260px] shrink-0 flex-col gap-4 self-center lg:max-w-[300px]">
-            <PhoneVideoBleed
-              src="/video/hexa-coin.mp4"
-              poster="/images/hexa-coin-poster.jpg"
-              label="Hexa Coin, gameplay"
-              aspect="portrait"
-            />
-            <figcaption className="text-sm leading-relaxed text-ink/55">
-              Hexa Coin, published by VOODOO. I built its retention systems at Cympl Studios.
-            </figcaption>
-          </figure>
         </div>
       </section>
 

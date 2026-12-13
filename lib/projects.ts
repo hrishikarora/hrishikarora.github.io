@@ -18,6 +18,8 @@ export interface Project {
   tech: string[]
   video?: string
   poster?: string
+  /** The video has sound, so show a sound on/off button. */
+  hasSound?: boolean
   /** Full case study content. Only set for published, shipped titles. */
   caseStudy?: CaseStudy
   /** Rendered with more visual weight than the others. */
@@ -28,6 +30,8 @@ export interface Project {
   aspect?: 'square' | 'landscape'
   /** Where to play it, for games that are live on the web. */
   playUrl?: string
+  /** App store listing, for published mobile titles. */
+  store?: { url: string; label: string }
 }
 
 /** Who made it and for whom, in one line. */
@@ -44,7 +48,7 @@ export const ownGames: Project[] = [
     platform: 'Web',
     role: 'Design and code',
     blurb:
-      'A casual physics puzzle where you tap to shove the mice off a table in as few moves as you can, while keeping the cat on it. Sixty levels of it. I built it in plain JavaScript on an HTML5 Canvas with no engine, every bit of art drawn in code and the sound made with Web Audio (so the whole game is code, start to finish). 120 people have played it so far from a single link, and their feedback is going straight into the next version.',
+      'A casual physics puzzle where you tap to shove the mice off a table in as few moves as you can, while keeping the cat on it. Sixty levels of it. I built it in plain JavaScript on an HTML5 Canvas with no game engine, and all the art is drawn in code. 120 people have played it so far from a single link, and their feedback is going straight into the next version.',
     metrics: [
       { value: '60', label: 'levels' },
       { value: '120', label: 'players so far' },
@@ -56,6 +60,22 @@ export const ownGames: Project[] = [
     playUrl: 'https://shoveoff.netlify.app/',
     featured: true,
     featuredLabel: 'My latest game',
+  },
+  {
+    slug: 'hrishiks-odyssey',
+    title: 'Hrishik’s Odyssey',
+    publisher: 'My own game',
+    platform: 'Web',
+    role: 'Design and code',
+    blurb:
+      'My life as a game, in five levels. It starts with me as a kid hiding from my parents and ends with me starting my own studio. I sent it in place of a résumé for a job application (yes, really). The whole world is drawn in code on a canvas.',
+    metrics: [{ value: '5', label: 'levels' }],
+    tech: ['TypeScript', 'HTML5 Canvas', 'Web Audio'],
+    video: '/video/hrishiks-odyssey.mp4',
+    hasSound: true,
+    poster: '/images/hrishiks-odyssey-poster.jpg',
+    aspect: 'landscape',
+    playUrl: 'https://hrishikarora.vercel.app/',
   },
 ]
 
@@ -69,7 +89,7 @@ export const shipped: Project[] = [
     platform: 'Android',
     role: 'Live-service systems, live-ops',
     blurb:
-      'Hexa Coin is a puzzle game built by BeachBum Games and published by VOODOO. I worked on it at Cympl Studios, cross-team with both. I built the systems that bring a player back after they lose instead of letting them churn: Revive, Hint, Target, Quick Revive and Juicy Number/Text. I also built content delivery so the team could push new content without shipping a whole new app version, and hooked up tracking so they could watch the in-game economy live and test changes to it rather than guess. Eight-plus updates went out against a player base that passed 100,000 downloads.',
+      'Hexa Coin is a puzzle game built by BeachBum Games and published by VOODOO. I worked on it at Cympl Studios, cross-team with both. I built the systems that bring a player back after they lose instead of letting them churn: Revive, Hint, Target, Quick Revive and Juicy Number/Text. I also implemented content delivery so the team could push new content without shipping a whole new app version, and the event tracking that let them watch the in-game economy live and test changes to it rather than guess. Eight-plus updates went out against a player base that passed 100,000 downloads.',
     metrics: [
       { value: '100K+', label: 'downloads' },
       { value: '8+', label: 'live update cycles' },
@@ -78,12 +98,16 @@ export const shipped: Project[] = [
     tech: ['Unity', 'C#', 'Addressables', 'Live-ops', 'Event tracking'],
     video: '/video/hexa-coin.mp4',
     poster: '/images/hexa-coin-poster.jpg',
+    store: {
+      url: 'https://play.google.com/store/apps/details?id=com.cympl.cupsort&hl=en_IN',
+      label: 'HexaCoin Harmony on Google Play',
+    },
     featuredLabel: 'Live-ops and retention',
     caseStudy: {
       problem:
         'Hexa Coin was already live under VOODOO with real players when I joined. The retention layer hadn’t been built yet. A player who failed a level had no reason to stay, and the team had no way to see what was happening to the in-game economy as it happened, only delayed reports after the fact.',
       approach:
-        'I built the systems that give a player a reason to reopen the app after a loss: Revive, Hint, Target, Quick Revive and Juicy Number/Text. I set up content delivery so the team could push new content live without pushing a whole new build through store review, which is what makes a weekly update cycle possible at all. Built on Unity Addressables. I also wired in VOODOO’s event tracking, so changes to the economy could be measured against real player behaviour instead of argued about.',
+        'I built the systems that give a player a reason to reopen the app after a loss: Revive, Hint, Target, Quick Revive and Juicy Number/Text. I implemented content delivery so the team could push new content live without pushing a whole new build through store review, which is what makes a weekly update cycle possible at all. Built on Unity Addressables. I also implemented VOODOO’s event tracking, so changes to the economy could be measured against real player behaviour instead of argued about.',
       result:
         'Eight or more update cycles went out after that, each shipped against a live player base, so every change had to be measured and safe to roll back. The game has passed 100,000 downloads over that time. This is the work I now do for other studios running live titles.',
     },

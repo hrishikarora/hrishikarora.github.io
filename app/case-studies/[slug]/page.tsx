@@ -62,6 +62,16 @@ export default async function CaseStudyPage({
                 {project.title}
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-ink/60">{project.blurb}</p>
+              {project.store && (
+                <TrackedLink
+                  href={project.store.url}
+                  event={`store-${project.slug}`}
+                  external
+                  className="w-fit text-sm font-semibold text-accent-text transition hover:brightness-90"
+                >
+                  {project.store.label}
+                </TrackedLink>
+              )}
             </div>
 
             <PhoneVideoBleed

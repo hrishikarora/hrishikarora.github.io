@@ -20,9 +20,16 @@ interface PhoneVideoBleedProps {
   poster?: string
   label: string
   aspect?: Aspect
+  hasSound?: boolean
 }
 
-export function PhoneVideoBleed({ src, poster, label, aspect = 'square' }: PhoneVideoBleedProps) {
+export function PhoneVideoBleed({
+  src,
+  poster,
+  label,
+  aspect = 'square',
+  hasSound,
+}: PhoneVideoBleedProps) {
   return (
     <div
       className={`relative w-full shrink-0 self-center ${
@@ -36,7 +43,7 @@ export function PhoneVideoBleed({ src, poster, label, aspect = 'square' }: Phone
           style={{ backgroundImage: `url(${poster})` }}
         />
       )}
-      <GameVideo src={src} poster={poster} label={label} aspect={aspect} />
+      <GameVideo src={src} poster={poster} label={label} aspect={aspect} hasSound={hasSound} />
     </div>
   )
 }

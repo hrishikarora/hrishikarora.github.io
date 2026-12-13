@@ -16,13 +16,21 @@ export interface Offer {
  */
 export const offers: Offer[] = [
   {
+    slug: 'live-game',
+    cadence: 'One-off or monthly',
+    title: 'Updates on a live game',
+    description:
+      'New features, retention systems and performance work on a game that’s already out. The same kind of work I did on Hexa Coin and Song Beat.',
+    deliverable: 'Agreed features shipped to your players, or a ranked list of what’s costing you frames',
+    featured: true,
+  },
+  {
     slug: 'custom-game',
     cadence: 'Scoped per game',
     title: 'A game built for you',
     description:
       'Your idea, built into a game for mobile or the web, in whichever engine suits it best. You get playable builds as I go, not one big reveal at the end.',
     deliverable: 'The finished game, its source and the builds, handed over to you',
-    featured: true,
   },
   {
     slug: 'web-port',
@@ -39,13 +47,5 @@ export const offers: Offer[] = [
     description:
       'A short, playable taste of your game or your brand idea, built to run inside the big ad networks.',
     deliverable: 'Playable ad files ready for the networks you run on',
-  },
-  {
-    slug: 'live-game',
-    cadence: 'One-off or monthly',
-    title: 'Updates on a live game',
-    description:
-      'New features, retention systems and performance work on a game that’s already out. The same kind of work I did on Hexa Coin and Song Beat.',
-    deliverable: 'Agreed features shipped to your players, or a ranked list of what’s costing you frames',
   },
 ]

@@ -15,9 +15,16 @@ export const roles: Role[] = [
     company: 'RAH Interactive',
     location: 'Indore',
     title: 'Founder, game developer',
-    period: 'Jan 2026 – present',
+    period: 'Aug 2026 – present',
     summary:
       'My own studio. Games built from scratch, web ports, playable ads, and updates on live titles. Shove Off, my web puzzle game, came out of here. Taking new work now.',
+  },
+  {
+    company: 'Freelance',
+    location: 'Indore',
+    title: 'Game developer',
+    period: 'Dec 2025 – Aug 2026',
+    summary: 'Freelance and independent projects, along with games of my own.',
   },
   {
     company: 'Cympl Studios',
